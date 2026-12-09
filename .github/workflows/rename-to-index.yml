@@ -1,0 +1,22 @@
+name: Rename site file to index.html
+on:
+  push:
+    paths:
+      - .github/workflows/rename-to-index.yml
+  workflow_dispatch:
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename site file to index.html
+        run: |
+          if [ -f jasmina-engineering-website-netlify.html ] && [ ! -f index.html ]; then
+            git config user.name "giyu-del"
+            git config user.email "giyu-del@users.noreply.github.com"
+            git mv jasmina-engineering-website-netlify.html index.html
+            git commit -m "Rename site file to index.html"
+            git push
+          else
+            echo "Nothing to rename."
+          fi
